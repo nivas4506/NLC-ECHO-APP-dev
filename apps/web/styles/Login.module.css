@@ -1,0 +1,312 @@
+.container {
+   min-height: 100vh;
+   background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 2rem;
+   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+   position: relative;
+   overflow: hidden;
+ }
+
+ .container::before {
+   content: '';
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background:
+     radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+     radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+     radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+   pointer-events: none;
+   z-index: -1;
+   animation: backgroundMove 20s ease-in-out infinite;
+ }
+
+ @keyframes backgroundMove {
+   0%, 100% { transform: scale(1) rotate(0deg); }
+   50% { transform: scale(1.1) rotate(2deg); }
+ }
+
+ .loginCard {
+   background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+   backdrop-filter: blur(20px);
+   border-radius: 24px;
+   border: 1px solid rgba(59, 130, 246, 0.3);
+   padding: 3rem;
+   width: 100%;
+   max-width: 480px;
+   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+   position: relative;
+   overflow: hidden;
+   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+
+ .loginCard::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+   opacity: 0;
+   transition: opacity 0.3s ease;
+   border-radius: 24px;
+ }
+
+ .loginCard:hover::before {
+   opacity: 1;
+ }
+
+ .loginCard:hover {
+   transform: translateY(-5px);
+   box-shadow: 0 35px 60px rgba(0, 212, 255, 0.2), 0 20px 40px rgba(59, 130, 246, 0.1);
+   border-color: rgba(0, 212, 255, 0.4);
+ }
+
+ .header {
+   text-align: center;
+   margin-bottom: 2.5rem;
+ }
+
+ .title {
+   font-size: 2.5rem;
+   font-weight: 700;
+   background: linear-gradient(135deg, #00d4ff 0%, #3b82f6 100%);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   background-clip: text;
+   margin-bottom: 0.5rem;
+   letter-spacing: -0.025em;
+ }
+
+ .subtitle {
+   color: #cbd5e1;
+   font-size: 1.1rem;
+   opacity: 0.8;
+   margin: 0;
+   line-height: 1.5;
+ }
+
+ .form {
+   display: flex;
+   flex-direction: column;
+   gap: 1.5rem;
+ }
+
+ .inputGroup {
+   display: flex;
+   flex-direction: column;
+   gap: 0.5rem;
+ }
+
+ .label {
+   color: #e2e8f0;
+   font-size: 0.9rem;
+   font-weight: 600;
+   letter-spacing: 0.025em;
+ }
+
+ .input {
+   padding: 1rem 1.25rem;
+   background: linear-gradient(135deg, rgba(51, 65, 85, 0.8) 0%, rgba(71, 85, 105, 0.6) 100%);
+   border: 2px solid rgba(59, 130, 246, 0.3);
+   border-radius: 12px;
+   color: #f1f5f9;
+   font-size: 1rem;
+   font-family: inherit;
+   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+   outline: none;
+ }
+
+ .input::placeholder {
+   color: rgba(203, 213, 225, 0.6);
+ }
+
+ .input:focus {
+   border-color: rgba(0, 212, 255, 0.6);
+   box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2);
+   background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+ }
+
+ .submitButton {
+   background: linear-gradient(135deg, #00d4ff 0%, #3b82f6 100%);
+   color: #0f172a;
+   border: none;
+   padding: 1.25rem 2rem;
+   border-radius: 16px;
+   font-size: 1.1rem;
+   font-weight: 700;
+   cursor: pointer;
+   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+   margin-top: 1rem;
+   letter-spacing: 0.025em;
+   text-transform: uppercase;
+   position: relative;
+   overflow: hidden;
+ }
+
+ .submitButton::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: -100%;
+   width: 100%;
+   height: 100%;
+   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+   transition: left 0.6s ease;
+ }
+
+ .submitButton:hover::before {
+   left: 100%;
+ }
+
+ .submitButton:hover:not(:disabled) {
+   background: linear-gradient(135deg, #3b82f6 0%, #00d4ff 100%);
+   transform: translateY(-2px) scale(1.02);
+   box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+ }
+
+ .submitButton:disabled {
+   opacity: 0.7;
+   cursor: not-allowed;
+   transform: none;
+ }
+
+ .loadingText {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.75rem;
+ }
+
+ .spinner {
+   width: 20px;
+   height: 20px;
+   border: 2px solid rgba(15, 23, 42, 0.3);
+   border-top: 2px solid #0f172a;
+   border-radius: 50%;
+   animation: spin 1s linear infinite;
+ }
+
+ @keyframes spin {
+   0% { transform: rotate(0deg); }
+   100% { transform: rotate(360deg); }
+ }
+
+ .divider {
+   text-align: center;
+   margin: 2rem 0;
+   position: relative;
+   color: #64748b;
+   font-size: 0.9rem;
+ }
+
+ .divider::before {
+   content: '';
+   position: absolute;
+   top: 50%;
+   left: 0;
+   right: 0;
+   height: 1px;
+   background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+ }
+
+ .divider span {
+   background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+   padding: 0 1rem;
+   position: relative;
+   z-index: 1;
+ }
+
+ .googleButton {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.75rem;
+   padding: 1rem 1.5rem;
+   background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%);
+   border: 2px solid rgba(59, 130, 246, 0.3);
+   border-radius: 12px;
+   color: #e2e8f0;
+   font-size: 1rem;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+   letter-spacing: 0.025em;
+ }
+
+ .googleButton:hover {
+   background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+   border-color: rgba(0, 212, 255, 0.5);
+   color: #00d4ff;
+   transform: translateY(-2px);
+   box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+ }
+
+ .googleIcon {
+   width: 20px;
+   height: 20px;
+ }
+
+ .toggleMode {
+   text-align: center;
+   margin-top: 2rem;
+   color: #94a3b8;
+ }
+
+ .toggleMode p {
+   margin: 0;
+   font-size: 0.95rem;
+ }
+
+ .toggleButton {
+   background: none;
+   border: none;
+   color: #00d4ff;
+   font-size: inherit;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   text-decoration: none;
+   margin-left: 0.5rem;
+ }
+
+ .toggleButton:hover {
+   color: #3b82f6;
+   text-decoration: underline;
+ }
+
+ @media (max-width: 768px) {
+   .container {
+     padding: 1rem;
+   }
+
+   .loginCard {
+     padding: 2rem;
+     margin: 1rem;
+     border-radius: 20px;
+   }
+
+   .title {
+     font-size: 2rem;
+   }
+
+   .subtitle {
+     font-size: 1rem;
+   }
+ }
+
+ @media (max-width: 480px) {
+   .loginCard {
+     padding: 1.5rem;
+   }
+
+   .title {
+     font-size: 1.8rem;
+   }
+ }

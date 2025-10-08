@@ -1,12 +1,35 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/router'
 import styles from '../styles/Search.module.css'
 
 export default function Search() {
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState([])
   const [isLoading, setIsLoading] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [user, setUser] = useState(null)
+  const router = useRouter()
+
+  useEffect(() => {
+    // Check authentication status on component mount
+    const authStatus = localStorage.getItem('isAuthenticated')
+    const userData = localStorage.getItem('user')
+
+    if (authStatus === 'true' && userData) {
+      setIsAuthenticated(true)
+      setUser(JSON.parse(userData))
+    }
+  }, [])
+
+  const handleLogout = () => {
+    localStorage.removeItem('isAuthenticated')
+    localStorage.removeItem('user')
+    setIsAuthenticated(false)
+    setUser(null)
+    router.push('/')
+  }
 
   // Mock data for demonstration
   const mockTracks = [
@@ -56,8 +79,18 @@ export default function Search() {
             <Link href="/library" className={styles.navLink}>Library</Link>
             <Link href="/learning" className={styles.navLink}>Learning</Link>
             <Link href="/ai-assistant" className={styles.navLink}>AI Assistant</Link>
-            <Link href="/profile" className={styles.navLink}>Profile</Link>
-            <Link href="/settings" className={styles.navLink}>Settings</Link>
+            {isAuthenticated ? (
+              <>
+                <span className={styles.userGreeting}>Welcome, {user?.name}!</span>
+                <button onClick={handleLogout} className={styles.logoutButton}>
+                  Logout
+                </button>
+              </>
+            ) : (
+              <Link href="/login" className={styles.loginButton}>
+                Login
+              </Link>
+            )}
           </div>
         </nav>
       </header>
