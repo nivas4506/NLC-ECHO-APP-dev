@@ -1,0 +1,33 @@
+{
+  "name": "music-streaming-learning-studio",
+  "version": "1.0.0",
+  "description": "A next-gen music platform combining streaming, interactive learning, and collaborative composition",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:api": "cd apps/api && python main.py",
+    "build": "cd apps/web && npm run build",
+    "start:web": "cd apps/web && npm run start",
+    "start:api": "cd apps/api && python main.py",
+    "lint": "cd apps/web && npm run lint",
+    "install:all": "npm install && cd apps/web && npm install && cd ../api && pip install -r requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "music",
+    "streaming",
+    "learning",
+    "composition",
+    "education",
+    "interactive"
+  ],
+  "author": "Music Stream Studio",
+  "license": "MIT"
+}
