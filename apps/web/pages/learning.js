@@ -1,11 +1,102 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/router'
 import styles from '../styles/Learning.module.css'
 
 export default function Learning() {
-  const [activeCategory, setActiveCategory] = useState('theory')
-  const [selectedLesson, setSelectedLesson] = useState(null)
+   const [activeCategory, setActiveCategory] = useState('theory')
+   const [selectedLesson, setSelectedLesson] = useState(null)
+   const [isAuthenticated, setIsAuthenticated] = useState(false)
+   const [user, setUser] = useState(null)
+   const [loading, setLoading] = useState(true)
+   const router = useRouter()
+
+   useEffect(() => {
+     // Check authentication status
+     const authStatus = localStorage.getItem('isAuthenticated')
+     const userData = localStorage.getItem('user')
+
+     if (authStatus === 'true' && userData) {
+       setIsAuthenticated(true)
+       setUser(JSON.parse(userData))
+     } else {
+       // Redirect to login if not authenticated
+       router.push('/login')
+       return
+     }
+
+     setLoading(false)
+   }, [])
+
+   const handleLogout = () => {
+     localStorage.removeItem('isAuthenticated')
+     localStorage.removeItem('user')
+     setIsAuthenticated(false)
+     setUser(null)
+     router.push('/')
+   }
+
+   if (loading) {
+     return (
+       <div style={{
+         display: 'flex',
+         justifyContent: 'center',
+         alignItems: 'center',
+         height: '100vh',
+         background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)',
+         color: 'white'
+       }}>
+         <div style={{ textAlign: 'center' }}>
+           <div style={{
+             width: '50px',
+             height: '50px',
+             border: '4px solid #00d4ff',
+             borderTop: '4px solid transparent',
+             borderRadius: '50%',
+             animation: 'spin 1s linear infinite',
+             margin: '0 auto 1rem'
+           }}></div>
+           <p>Loading learning content...</p>
+         </div>
+         <style jsx>{`
+           @keyframes spin {
+             0% { transform: rotate(0deg); }
+             100% { transform: rotate(360deg); }
+           }
+         `}</style>
+       </div>
+     )
+   }
+
+   if (!isAuthenticated) {
+     return (
+       <div style={{
+         display: 'flex',
+         justifyContent: 'center',
+         alignItems: 'center',
+         height: '100vh',
+         background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)',
+         color: 'white'
+       }}>
+         <div style={{ textAlign: 'center' }}>
+           <h2>Authentication Required</h2>
+           <p>Please log in to access learning content.</p>
+           <Link href="/login" style={{
+             background: '#00d4ff',
+             color: '#000',
+             padding: '0.75rem 1.5rem',
+             borderRadius: '8px',
+             textDecoration: 'none',
+             display: 'inline-block',
+             marginTop: '1rem'
+           }}>
+             Go to Login
+           </Link>
+         </div>
+       </div>
+     )
+   }
 
   const categories = [
     { id: 'theory', name: 'Music Theory', icon: '🎼' },
@@ -46,27 +137,68 @@ export default function Learning() {
   return (
     <div className={styles.container}>
       <Head>
-        <title>Learning - Music Streaming Learning Studio</title>
+        <title>Learning - NLC ECHO</title>
         <meta name="description" content="Interactive music lessons and tutorials" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <header className={styles.header}>
-        <nav className={styles.nav}>
-          <div className={styles.logo}>
-            <Link href="/">
-              <h1>🎵 Music Studio</h1>
-            </Link>
-          </div>
-          <div className={styles.navLinks}>
-            <Link href="/" className={styles.navLink}>Home</Link>
-            <Link href="/search" className={styles.navLink}>Search</Link>
-            <Link href="/library" className={styles.navLink}>Library</Link>
-            <Link href="/learning" className={`${styles.navLink} ${styles.active}`}>Learning</Link>
-            <Link href="/ai-assistant" className={styles.navLink}>AI Assistant</Link>
-            <Link href="/profile" className={styles.navLink}>Profile</Link>
-            <Link href="/settings" className={styles.navLink}>Settings</Link>
-          </div>
+      {/* Header Navigation */}
+      <header style={{
+        background: 'rgba(0, 0, 0, 0.9)',
+        padding: '1rem 2rem',
+        borderBottom: '2px solid #00d4ff',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+      }}>
+        <Link href="/" style={{
+          color: '#00d4ff',
+          textDecoration: 'none',
+          fontSize: '1.5rem',
+          fontWeight: 'bold'
+        }}>
+          🎵 NLC ECHO
+        </Link>
+
+        <nav style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
+          <Link href="/music" style={{
+            color: 'white',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            transition: 'background 0.3s'
+          }}>
+            Music
+          </Link>
+          <Link href="/library" style={{
+            color: 'white',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            transition: 'background 0.3s'
+          }}>
+            Library
+          </Link>
+          <Link href="/learning" style={{
+            color: '#00d4ff',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            background: 'rgba(0, 255, 255, 0.1)',
+            border: '1px solid #00d4ff'
+          }}>
+            Learning
+          </Link>
+          <button onClick={handleLogout} style={{
+            background: 'transparent',
+            color: '#ff6b6b',
+            border: '2px solid #ff6b6b',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            cursor: 'pointer'
+          }}>
+            Logout
+          </button>
         </nav>
       </header>
 
@@ -78,18 +210,18 @@ export default function Learning() {
 
         <section className={styles.categories}>
           <div className={styles.categoryTabs}>
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                className={`${styles.categoryTab} ${activeCategory === category.id ? styles.activeCategory : ''}`}
-                onClick={() => setActiveCategory(category.id)}
-              >
-                <span className={styles.categoryIcon}>{category.icon}</span>
-                <span className={styles.categoryName}>{category.name}</span>
-              </button>
-            ))}
-          </div>
-        </section>
+              {categories.map((category) => (
+                <button
+                  key={category.id}
+                  className={`${styles.categoryTab} ${activeCategory === category.id ? styles.activeCategory : ''}`}
+                  onClick={() => setActiveCategory(category.id)}
+                >
+                  <span className={styles.categoryIcon}>{category.icon}</span>
+                  <span className={styles.categoryName}>{category.name}</span>
+                </button>
+              ))}
+            </div>
+          </section>
 
         <section className={styles.lessonsSection}>
           <div className={styles.lessonsHeader}>
@@ -101,8 +233,8 @@ export default function Learning() {
 
           <div className={styles.lessonsList}>
             {currentLessons.map((lesson) => (
-              <div 
-                key={lesson.id} 
+              <div
+                key={lesson.id}
                 className={`${styles.lessonCard} ${lesson.completed ? styles.completed : ''}`}
                 onClick={() => setSelectedLesson(lesson)}
               >
@@ -112,7 +244,7 @@ export default function Learning() {
                 <div className={styles.lessonContent}>
                   <h3>{lesson.title}</h3>
                   <div className={styles.lessonMeta}>
-                    <span className={`${styles.difficulty} ${styles[lesson.difficulty.toLowerCase()]}`}>
+                    <span className={`${styles.difficulty} ${styles[lesson.difficulty.toLowerCase()] || ''}`}>
                       {lesson.difficulty}
                     </span>
                     <span className={styles.duration}>⏱️ {lesson.duration}</span>
@@ -126,37 +258,72 @@ export default function Learning() {
               </div>
             ))}
           </div>
-        </section>
+      </section>
 
         <section className={styles.interactiveTools}>
-          <h2>Interactive Tools</h2>
+          <h2>Interactive Learning Tools</h2>
           <div className={styles.toolsGrid}>
             <div className={styles.toolCard}>
               <div className={styles.toolIcon}>🎹</div>
               <h3>Virtual Piano</h3>
               <p>Practice scales and chords</p>
-              <button className={styles.toolButton}>Open Tool</button>
+              <Link href="/piano-simulator" className={styles.toolButton}>
+                Launch Simulator
+              </Link>
             </div>
-            
+
             <div className={styles.toolCard}>
               <div className={styles.toolIcon}>🎸</div>
               <h3>Guitar Simulator</h3>
               <p>Learn guitar tabs and techniques</p>
-              <button className={styles.toolButton}>Open Tool</button>
+              <Link href="/guitar-simulator" className={styles.toolButton}>
+                Launch Simulator
+              </Link>
             </div>
-            
+
             <div className={styles.toolCard}>
               <div className={styles.toolIcon}>🥁</div>
-              <h3>Rhythm Trainer</h3>
+              <h3>Drum Simulator</h3>
               <p>Improve your timing and rhythm</p>
-              <button className={styles.toolButton}>Open Tool</button>
+              <Link href="/drum-simulator" className={styles.toolButton}>
+                Launch Simulator
+              </Link>
             </div>
-            
+
             <div className={styles.toolCard}>
               <div className={styles.toolIcon}>🎛️</div>
               <h3>Mixing Console</h3>
               <p>Learn audio mixing techniques</p>
-              <button className={styles.toolButton}>Open Tool</button>
+              <Link href="/mixing-console" className={styles.toolButton}>
+                Launch Simulator
+              </Link>
+            </div>
+
+            <div className={styles.toolCard}>
+              <div className={styles.toolIcon}>🎼</div>
+              <h3>Music Theory</h3>
+              <p>Master music theory fundamentals</p>
+              <Link href="/music-theory-page" className={styles.toolButton}>
+                Start Learning
+              </Link>
+            </div>
+
+            <div className={styles.toolCard}>
+              <div className={styles.toolIcon}>🎛️</div>
+              <h3>Synthesizer</h3>
+              <p>Create electronic sounds and sequences</p>
+              <Link href="/synthesizer" className={styles.toolButton}>
+                Launch Simulator
+              </Link>
+            </div>
+
+            <div className={styles.toolCard}>
+              <div className={styles.toolIcon}>🎸</div>
+              <h3>Bass Guitar</h3>
+              <p>Learn bass lines and grooves</p>
+              <Link href="/bass-guitar" className={styles.toolButton}>
+                Launch Simulator
+              </Link>
             </div>
           </div>
         </section>
@@ -188,6 +355,7 @@ export default function Learning() {
       <footer className={styles.footer}>
         <p>&copy; 2025 Music Streaming Learning Studio. All rights reserved.</p>
       </footer>
+
     </div>
   )
 }

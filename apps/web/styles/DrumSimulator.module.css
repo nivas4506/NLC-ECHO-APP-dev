@@ -1,0 +1,458 @@
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.modalContent {
+   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+   border-radius: 20px;
+   padding: 2rem;
+   max-width: 95vw;
+   max-height: 90vh;
+   overflow-y: auto;
+   border: 2px solid rgba(0, 212, 255, 0.3);
+   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+   transform-style: preserve-3d;
+   animation: depth-interactive 6s ease-in-out infinite;
+   position: relative;
+ }
+
+.modalContent::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   background:
+     radial-gradient(circle at 25% 25%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+     radial-gradient(circle at 75% 75%, rgba(220, 38, 38, 0.1) 0%, transparent 50%);
+   border-radius: 20px;
+   animation: glassMorph 4s ease-in-out infinite;
+   pointer-events: none;
+   z-index: -1;
+ }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  padding-bottom: 1rem;
+}
+
+.header h2 {
+  margin: 0;
+  color: #00d4ff;
+  font-size: 1.8rem;
+}
+
+.closeButton {
+  background: rgba(255, 107, 107, 0.2);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  color: #ff6b6b;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.closeButton:hover {
+  background: rgba(255, 107, 107, 0.3);
+  transform: scale(1.1);
+}
+
+.controls {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: rgba(0, 212, 255, 0.1);
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.kitControls, .patternControls, .tempoControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kitControls select, .patternControls select {
+  background: rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+  border-radius: 5px;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.kitControls option, .patternControls option {
+  background: #1a1a2e;
+  color: #00d4ff;
+}
+
+.tempoControls button {
+  background: rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+  border-radius: 5px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tempoControls button:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.3);
+}
+
+.tempoControls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tempoControls span {
+  background: rgba(0, 212, 255, 0.2);
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.playButton {
+   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+   border: none;
+   color: white;
+   padding: 0.5rem 1rem;
+   border-radius: 5px;
+   cursor: pointer;
+   font-weight: bold;
+   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   transform-style: preserve-3d;
+   position: relative;
+   overflow: hidden;
+ }
+
+.playButton::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(34, 197, 94, 0.3) 100%);
+   opacity: 0;
+   transition: opacity 0.4s ease;
+   border-radius: 5px;
+   z-index: 0;
+ }
+
+.playButton > * {
+   position: relative;
+   z-index: 1;
+ }
+
+.playButton:hover {
+   transform: translateY(-5px) scale(1.05) translateZ(15px);
+   box-shadow:
+     0 10px 25px rgba(0, 0, 0, 0.3),
+     0 0 30px rgba(74, 222, 128, 0.6),
+     inset 0 1px 0 rgba(255, 255, 255, 0.4);
+   animation: cyberPulse 1.5s ease-in-out infinite;
+ }
+
+.playButton:hover::before {
+   opacity: 1;
+ }
+
+.playButton.playing {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  animation: pulse 1s infinite;
+}
+
+.drumKit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.drumStage {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse at center, rgba(101, 67, 33, 0.3) 0%, rgba(0, 0, 0, 0.5) 70%);
+  border-radius: 20px;
+  border: 2px solid rgba(139, 69, 19, 0.5);
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.drum {
+   position: absolute;
+   border-radius: 50%;
+   border: 3px solid #333;
+   cursor: pointer;
+   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   transform-style: preserve-3d;
+ }
+
+.drum::before {
+   content: '';
+   position: absolute;
+   top: -3px;
+   left: -3px;
+   right: -3px;
+   bottom: -3px;
+   border-radius: 50%;
+   background: conic-gradient(from 0deg,
+     transparent,
+     rgba(6, 182, 212, 0.3),
+     transparent,
+     rgba(34, 197, 94, 0.3),
+     transparent
+   );
+   opacity: 0;
+   transition: opacity 0.4s ease;
+   z-index: -1;
+   animation: cyberRotate 6s linear infinite;
+ }
+
+.drum.large {
+  width: 120px;
+  height: 120px;
+}
+
+.drum.medium {
+  width: 80px;
+  height: 80px;
+}
+
+.drumSurface {
+   width: 100%;
+   height: 100%;
+   border-radius: 50%;
+   background: radial-gradient(circle at 30% 30%, #f8fafc 0%, #cbd5e1 100%);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   position: relative;
+   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   transform-style: preserve-3d;
+ }
+
+.drumSurface::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   border-radius: 50%;
+   background: inherit;
+   transform: translateZ(-2px) rotateX(2deg);
+   opacity: 0.3;
+   z-index: -1;
+ }
+
+.drum:hover .drumSurface {
+   transform: scale(0.95) translateZ(10px) rotateX(-2deg);
+   box-shadow:
+     0 8px 20px rgba(0, 0, 0, 0.3),
+     0 0 30px rgba(0, 212, 255, 0.4),
+     inset 0 2px 0 rgba(255, 255, 255, 0.8);
+ }
+
+.drum.active .drumSurface {
+   background: radial-gradient(circle at 30% 30%, #22c55e 0%, #16a34a 100%);
+   animation: drumHit 0.2s ease-out, depthWave 1s ease-in-out infinite;
+   transform: scale(0.95) translateZ(15px) rotateX(-3deg);
+   box-shadow:
+     0 10px 25px rgba(0, 0, 0, 0.4),
+     0 0 40px rgba(74, 222, 128, 0.8),
+     inset 0 2px 0 rgba(255, 255, 255, 0.9);
+ }
+
+.drumLabel {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.drum.crash .drumLabel,
+.drum.ride .drumLabel {
+  color: #ffd700;
+}
+
+.sequencer {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.sequencer h3 {
+  margin: 0 0 1rem 0;
+  color: #00d4ff;
+  text-align: center;
+}
+
+.patternGrid {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.step {
+  width: 40px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.25rem;
+}
+
+.step.current {
+  background: rgba(0, 212, 255, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.5);
+}
+
+.stepDrum {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 1px 0;
+}
+
+.stepDrum.kick {
+  background: #ef4444;
+}
+
+.stepDrum.snare {
+  background: #f59e0b;
+}
+
+.stepDrum.hihat {
+  background: #10b981;
+}
+
+.stepDrum.ride {
+  background: #8b5cf6;
+}
+
+.instructions {
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.instructions h3 {
+  margin: 0 0 1rem 0;
+  color: #00d4ff;
+}
+
+.instructions p {
+  margin: 0.5rem 0;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+@keyframes drumHit {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@media (max-width: 768px) {
+  .modalContent {
+    padding: 1rem;
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .drumStage {
+    width: 400px;
+    height: 300px;
+  }
+
+  .drum.large {
+    width: 80px;
+    height: 80px;
+  }
+
+  .drum.medium {
+    width: 60px;
+    height: 60px;
+  }
+
+  .drumLabel {
+    font-size: 0.7rem;
+  }
+
+  .step {
+    width: 30px;
+    height: 50px;
+  }
+
+  .stepDrum {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .drumStage {
+    width: 300px;
+    height: 250px;
+  }
+
+  .drum.large {
+    width: 60px;
+    height: 60px;
+  }
+
+  .drum.medium {
+    width: 45px;
+    height: 45px;
+  }
+
+  .drumLabel {
+    font-size: 0.6rem;
+  }
+}

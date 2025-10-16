@@ -9,12 +9,12 @@
   ],
   "scripts": {
     "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
-    "dev:web": "cd apps/web && npm run dev",
+    "dev:web": "npm run dev --workspace=apps/web",
     "dev:api": "cd apps/api && python main.py",
-    "build": "cd apps/web && npm run build",
-    "start:web": "cd apps/web && npm run start",
+    "build": "npm run build --workspace=apps/web",
+    "start:web": "npm run start --workspace=apps/web",
     "start:api": "cd apps/api && python main.py",
-    "lint": "cd apps/web && npm run lint",
+    "lint": "npm run lint --workspace=apps/web",
     "install:all": "npm install && cd apps/web && npm install && cd ../api && pip install -r requirements.txt"
   },
   "devDependencies": {
@@ -29,5 +29,8 @@
     "interactive"
   ],
   "author": "Music Stream Studio",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "date-fns": "^4.1.0"
+  }
 }

@@ -27,10 +27,11 @@ export default function Home() {
     setUser(null)
     router.push('/')
   }
+
   return (
     <div className={styles.container}>
       <Head>
-        <title>Music Streaming Learning Studio</title>
+        <title>NLC ECHO - Next-Gen Music Platform</title>
         <meta name="description" content="A next-gen music platform combining streaming, interactive learning, and collaborative composition" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -38,13 +39,16 @@ export default function Home() {
       <header className={styles.header}>
         <nav className={styles.nav}>
           <div className={styles.logo}>
-            <h1>🎵 Music Studio</h1>
+            <Link href="/">
+              <h1>🎵 NLC ECHO</h1>
+            </Link>
           </div>
           <div className={styles.navLinks}>
             <Link href="/" className={styles.navLink}>Home</Link>
-            <Link href="/search" className={styles.navLink}>Search</Link>
+            <Link href="/music" className={styles.navLink}>Music</Link>
             <Link href="/library" className={styles.navLink}>Library</Link>
             <Link href="/learning" className={styles.navLink}>Learning</Link>
+            <Link href="/profile" className={styles.navLink}>Profile</Link>
             <Link href="/ai-assistant" className={styles.navLink}>AI Assistant</Link>
             {isAuthenticated ? (
               <>
@@ -64,10 +68,14 @@ export default function Home() {
 
       <main className={styles.main}>
         <section className={styles.hero}>
-          <h1>Welcome to Music Streaming Learning Studio</h1>
-          <p className={styles.subtitle}>
-            A next-gen music platform combining streaming, interactive learning, and collaborative composition
-          </p>
+          <div>
+            <h1>Welcome to NLC ECHO</h1>
+          </div>
+          <div>
+            <p className={styles.subtitle}>
+              A next-gen music platform combining streaming, interactive learning, and collaborative composition
+            </p>
+          </div>
           {!isAuthenticated && (
             <div className={styles.authPrompt}>
               <Link href="/login" className={styles.primaryButton}>
@@ -78,29 +86,115 @@ export default function Home() {
         </section>
 
         <section className={styles.features}>
-          <div className={styles.featureGrid}>
-            <div className={styles.featureCard}>
-              <h3>🎵 Music Streaming</h3>
-              <p>Discover and stream millions of songs from your favorite artists</p>
-              <Link href="/search" className={styles.featureLink}>Browse Music</Link>
+          <div>
+            <div className={styles.featureGrid}>
+              <div className={styles.featureCard}>
+                <h3>🎵 Music Streaming</h3>
+                <p>Discover and stream millions of songs from your favorite artists</p>
+                <Link href="/music" className={styles.featureLink}>Browse Music</Link>
+              </div>
+
+              <div className={styles.featureCard}>
+                <h3>📚 Interactive Learning</h3>
+                <p>Learn music theory, instruments, and production with interactive lessons</p>
+                <Link href="/learning" className={styles.featureLink}>Start Learning</Link>
+              </div>
+
+              <div className={styles.featureCard}>
+                <h3>🎼 Tune Composer</h3>
+                <p>Create, edit, and collaborate on music compositions</p>
+                <Link href="/library" className={styles.featureLink}>My Library</Link>
+              </div>
+
+              <div className={styles.featureCard}>
+                <h3>🤖 AI Assistant</h3>
+                <p>Get intelligent music recommendations and discover new artists</p>
+                <Link href="/ai-assistant" className={styles.featureLink}>Try AI Assistant</Link>
+              </div>
             </div>
-            
-            <div className={styles.featureCard}>
-              <h3>📚 Interactive Learning</h3>
-              <p>Learn music theory, instruments, and production with interactive lessons</p>
-              <Link href="/learning" className={styles.featureLink}>Start Learning</Link>
+          </div>
+        </section>
+
+        <section className={styles.musicShowcase}>
+          <div className={styles.musicContent}>
+            <div className={styles.musicInfo}>
+              <h2>🎵 Enhanced Music Experience</h2>
+              <p className={styles.musicDescription}>
+                Discover our newly enhanced music streaming platform with advanced features
+                designed for the modern music lover.
+              </p>
+
+              <div className={styles.musicFeatures}>
+                <div className={styles.musicFeature}>
+                  <span className={styles.featureIcon}>🎶</span>
+                  <div>
+                    <h4>12+ Diverse Songs</h4>
+                    <p>Curated collection across 7 genres including Pop, Rock, Hip Hop, Jazz, Classical, and more</p>
+                  </div>
+                </div>
+
+                <div className={styles.musicFeature}>
+                  <span className={styles.featureIcon}>🔍</span>
+                  <div>
+                    <h4>Smart Search & Filter</h4>
+                    <p>Find songs by title, artist, or filter by genre with real-time results</p>
+                  </div>
+                </div>
+
+                <div className={styles.musicFeature}>
+                  <span className={styles.featureIcon}>🎛️</span>
+                  <div>
+                    <h4>Advanced Player Controls</h4>
+                    <p>Volume control, shuffle, repeat modes, and interactive progress bar with seeking</p>
+                  </div>
+                </div>
+
+                <div className={styles.musicFeature}>
+                  <span className={styles.featureIcon}>⌨️</span>
+                  <div>
+                    <h4>Keyboard Shortcuts</h4>
+                    <p>Power user controls - Space for play/pause, arrows for navigation, and more</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.musicActions}>
+                <Link href="/music" className={styles.primaryButton}>
+                  🎵 Explore Music Collection
+                </Link>
+                <Link href="/music" className={styles.secondaryButton}>
+                  🎵 Browse Music
+                </Link>
+              </div>
             </div>
-            
-            <div className={styles.featureCard}>
-              <h3>🎼 Tune Composer</h3>
-              <p>Create, edit, and collaborate on music compositions</p>
-              <Link href="/library" className={styles.featureLink}>My Library</Link>
-            </div>
-            
-            <div className={styles.featureCard}>
-              <h3>🤖 AI Assistant</h3>
-              <p>Get intelligent music recommendations and discover new artists</p>
-              <Link href="/ai-assistant" className={styles.featureLink}>Try AI Assistant</Link>
+
+            <div className={styles.musicPreview}>
+              <div className={styles.previewCard}>
+                <h3>Featured This Week</h3>
+                <div className={styles.previewTracks}>
+                  <div className={styles.previewTrack}>
+                    <span className={styles.trackIcon}>🎸</span>
+                    <div>
+                      <p className={styles.trackTitle}>Bohemian Rhapsody</p>
+                      <p className={styles.trackArtist}>Queen</p>
+                    </div>
+                  </div>
+                  <div className={styles.previewTrack}>
+                    <span className={styles.trackIcon}>🎤</span>
+                    <div>
+                      <p className={styles.trackTitle}>Blinding Lights</p>
+                      <p className={styles.trackArtist}>The Weeknd</p>
+                    </div>
+                  </div>
+                  <div className={styles.previewTrack}>
+                    <span className={styles.trackIcon}>🎹</span>
+                    <div>
+                      <p className={styles.trackTitle}>Moonlight Sonata</p>
+                      <p className={styles.trackArtist}>Beethoven</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -108,8 +202,8 @@ export default function Home() {
         <section className={styles.quickActions}>
           <h2>Quick Actions</h2>
           <div className={styles.actionButtons}>
-            <Link href="/search" className={styles.primaryButton}>
-              🔍 Search Music
+            <Link href="/music" className={styles.primaryButton}>
+              🎵 Browse Music
             </Link>
             <Link href="/ai-assistant" className={styles.secondaryButton}>
               🤖 AI Assistant
@@ -133,7 +227,7 @@ export default function Home() {
       </main>
 
       <footer className={styles.footer}>
-        <p>&copy; 2025 Music Streaming Learning Studio. All rights reserved.</p>
+        <p>&copy; 2025 NLC ECHO. All rights reserved.</p>
       </footer>
     </div>
   )

@@ -2,6 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { useState } from 'react'
 import styles from '../styles/Settings.module.css'
+import Navigation from '../components/Navigation'
 
 export default function Settings() {
   const [settings, setSettings] = useState({
@@ -53,24 +54,7 @@ export default function Settings() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <header className={styles.header}>
-        <nav className={styles.nav}>
-          <div className={styles.logo}>
-            <Link href="/">
-              <h1>🎵 Music Studio</h1>
-            </Link>
-          </div>
-          <div className={styles.navLinks}>
-            <Link href="/" className={styles.navLink}>Home</Link>
-            <Link href="/search" className={styles.navLink}>Search</Link>
-            <Link href="/library" className={styles.navLink}>Library</Link>
-            <Link href="/learning" className={styles.navLink}>Learning</Link>
-            <Link href="/ai-assistant" className={styles.navLink}>AI Assistant</Link>
-            <Link href="/profile" className={styles.navLink}>Profile</Link>
-            <Link href="/settings" className={`${styles.navLink} ${styles.active}`}>Settings</Link>
-          </div>
-        </nav>
-      </header>
+      <Navigation />
 
       <main className={styles.main}>
         <section className={styles.settingsHeader}>

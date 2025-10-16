@@ -1,30 +1,122 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState, useRef, useEffect } from 'react'
+import { useRouter } from 'next/router'
 import styles from '../styles/AIAssistant.module.css'
 
 export default function AIAssistant() {
-  const [activeTab, setActiveTab] = useState('chat')
-  const [messages, setMessages] = useState([
-    { id: 1, type: 'bot', text: 'Hello! I\'m your AI music assistant. I can help you discover music, create playlists, analyze songs, and much more! What would you like to do?' }
-  ])
-  const [inputMessage, setInputMessage] = useState('')
-  const [isTyping, setIsTyping] = useState(false)
-  const [mood, setMood] = useState('')
-  const [musicPreferences, setMusicPreferences] = useState({
-    genres: ['Pop', 'Rock', 'Jazz'],
-    artists: ['Ed Sheeran', 'Queen', 'Michael Jackson'],
-    eras: ['2010s', '2020s']
-  })
-  const messagesEndRef = useRef(null)
+   const [activeTab, setActiveTab] = useState('chat')
+   const [isAuthenticated, setIsAuthenticated] = useState(false)
+   const [user, setUser] = useState(null)
+   const [loading, setLoading] = useState(true)
+   const [messages, setMessages] = useState([
+     { id: 1, type: 'bot', text: 'Hello! I\'m your AI music assistant. I can help you discover music, create playlists, analyze songs, and much more! What would you like to do?' }
+   ])
+   const [inputMessage, setInputMessage] = useState('')
+   const [isTyping, setIsTyping] = useState(false)
+   const [mood, setMood] = useState('')
+   const [musicPreferences, setMusicPreferences] = useState({
+     genres: ['Pop', 'Rock', 'Jazz'],
+     artists: ['Ed Sheeran', 'Queen', 'Michael Jackson'],
+     eras: ['2010s', '2020s']
+   })
+   const messagesEndRef = useRef(null)
+   const router = useRouter()
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
+   const scrollToBottom = () => {
+     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+   }
 
-  useEffect(() => {
-    scrollToBottom()
-  }, [messages])
+   // Check authentication status - must be before any conditional returns
+   useEffect(() => {
+     const authStatus = localStorage.getItem('isAuthenticated')
+     const userData = localStorage.getItem('user')
+
+     if (authStatus === 'true' && userData) {
+       setIsAuthenticated(true)
+       setUser(JSON.parse(userData))
+     } else {
+       router.push('/login')
+       return
+     }
+
+     setLoading(false)
+   }, [router])
+
+   // Auto-scroll effect - must be after authentication check
+   useEffect(() => {
+     scrollToBottom()
+   }, [messages])
+
+   const handleLogout = () => {
+     localStorage.removeItem('isAuthenticated')
+     localStorage.removeItem('user')
+     setIsAuthenticated(false)
+     setUser(null)
+     router.push('/')
+   }
+
+   if (loading) {
+     return (
+       <div style={{
+         display: 'flex',
+         justifyContent: 'center',
+         alignItems: 'center',
+         height: '100vh',
+         background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)',
+         color: 'white'
+       }}>
+         <div style={{ textAlign: 'center' }}>
+           <div style={{
+             width: '50px',
+             height: '50px',
+             border: '4px solid #00d4ff',
+             borderTop: '4px solid transparent',
+             borderRadius: '50%',
+             animation: 'spin 1s linear infinite',
+             margin: '0 auto 1rem'
+           }}></div>
+           <p>Loading AI assistant...</p>
+         </div>
+         <style jsx>{`
+           @keyframes spin {
+             0% { transform: rotate(0deg); }
+             100% { transform: rotate(360deg); }
+           }
+         `}</style>
+       </div>
+     )
+   }
+
+   if (!isAuthenticated) {
+     return (
+       <div style={{
+         display: 'flex',
+         justifyContent: 'center',
+         alignItems: 'center',
+         height: '100vh',
+         background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)',
+         color: 'white'
+       }}>
+         <div style={{ textAlign: 'center' }}>
+           <h2>Authentication Required</h2>
+           <p>Please log in to access the AI assistant.</p>
+           <Link href="/login" style={{
+             background: '#00d4ff',
+             color: '#000',
+             padding: '0.75rem 1.5rem',
+             borderRadius: '8px',
+             textDecoration: 'none',
+             display: 'inline-block',
+             marginTop: '1rem'
+           }}>
+             Go to Login
+           </Link>
+         </div>
+       </div>
+     )
+   }
+
 
   const handleSendMessage = async (e) => {
     e.preventDefault()
@@ -113,22 +205,81 @@ export default function AIAssistant() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <header className={styles.header}>
-        <nav className={styles.nav}>
-          <div className={styles.logo}>
-            <Link href="/">
-              <h1>🎵 Music Studio</h1>
-            </Link>
-          </div>
-          <div className={styles.navLinks}>
-            <Link href="/" className={styles.navLink}>Home</Link>
-            <Link href="/search" className={styles.navLink}>Search</Link>
-            <Link href="/library" className={styles.navLink}>Library</Link>
-            <Link href="/learning" className={styles.navLink}>Learning</Link>
-            <Link href="/ai-assistant" className={`${styles.navLink} ${styles.active}`}>AI Assistant</Link>
-            <Link href="/profile" className={styles.navLink}>Profile</Link>
-            <Link href="/settings" className={styles.navLink}>Settings</Link>
-          </div>
+      {/* Header Navigation */}
+      <header style={{
+        background: 'rgba(0, 0, 0, 0.9)',
+        padding: '1rem 2rem',
+        borderBottom: '2px solid #00d4ff',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+      }}>
+        <Link href="/" style={{
+          color: '#00d4ff',
+          textDecoration: 'none',
+          fontSize: '1.5rem',
+          fontWeight: 'bold'
+        }}>
+          🎵 NLC ECHO
+        </Link>
+
+        <nav style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
+          <Link href="/music" style={{
+            color: 'white',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            transition: 'background 0.3s'
+          }}>
+            Music
+          </Link>
+          <Link href="/library" style={{
+            color: 'white',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            transition: 'background 0.3s'
+          }}>
+            Library
+          </Link>
+          <Link href="/learning" style={{
+            color: 'white',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            transition: 'background 0.3s'
+          }}>
+            Learning
+          </Link>
+          <Link href="/profile" style={{
+            color: 'white',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            transition: 'background 0.3s'
+          }}>
+            Profile
+          </Link>
+          <Link href="/ai-assistant" style={{
+            color: '#00d4ff',
+            textDecoration: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            background: 'rgba(0, 255, 255, 0.1)',
+            border: '1px solid #00d4ff'
+          }}>
+            AI Assistant
+          </Link>
+          <button onClick={handleLogout} style={{
+            background: 'transparent',
+            color: '#ff6b6b',
+            border: '2px solid #ff6b6b',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            cursor: 'pointer'
+          }}>
+            Logout
+          </button>
         </nav>
       </header>
 
